@@ -1,0 +1,43 @@
+{
+  "scoring": {
+    "maxScore": 100,
+    "answerLengthWeight": 10,
+    "confidenceMultiplier": 8
+  },
+
+  "skillThresholds": {
+    "strong": 75,
+    "weak": 70
+  },
+
+  "aiFeedbackMessages": {
+    "strengths": {
+      "technical": "Strong technical understanding",
+      "communication": "Clear communication",
+      "problemSolving": "Good problem-solving approach",
+      "confidence": "Confident explanation",
+      "codeQuality": "Clean and readable code"
+    },
+    "weaknesses": {
+      "technical": "Technical depth needs improvement",
+      "communication": "Communication clarity can improve",
+      "problemSolving": "Problem-solving approach can be improved",
+      "confidence": "Confidence during explanation is low",
+      "codeQuality": "Code readability can be improved"
+    },
+    "recommendations": {
+      "technical": "Revise core concepts and practice trade-offs",
+      "communication": "Practice explaining solutions out loud",
+      "problemSolving": "Solve more timed problems",
+      "confidence": "Practice mock interviews under pressure",
+      "codeQuality": "Improve naming, formatting, and edge cases"
+    }
+  },
+
+  "trendInsights": {
+    "improved": "Great progress! You are improving consistently.",
+    "declined": "Performance dipped slightly. Focus on weaker areas.",
+    "stable": "Performance is stable. Aim for improvement next session."
+  }
+
+}

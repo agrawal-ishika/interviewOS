@@ -1,0 +1,19 @@
+<p>confirm-dialog works!</p>
+<div class="backdrop">
+  <div class="dialog">
+
+    <h3>{{ title }}</h3>
+    <p>{{ message }}</p>
+
+    <div class="actions">
+      <button class="secondary" (click)="cancel.emit()">
+        Cancel
+      </button>
+
+      <button class="danger" (click)="confirm.emit()">
+        End Interview
+      </button>
+    </div>
+
+  </div>
+</div>

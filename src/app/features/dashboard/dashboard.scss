@@ -1,0 +1,148 @@
+.dashboard {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: #111;
+  color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.big {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.skills {
+  background: #f5f7fa;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.skill {
+  display: grid;
+  grid-template-columns: 150px 1fr 60px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.bar {
+  background: #ddd;
+  height: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.fill {
+  background: #2563eb;
+  height: 100%;
+}
+
+.feedback {
+  margin-top: 30px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.feedback-section {
+  margin-bottom: 16px;
+}
+
+.feedback-section ul {
+  padding-left: 20px;
+}
+
+.trends {
+  margin-top: 30px;
+  background: #eef2ff;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.trend-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.up {
+  color: green;
+  font-weight: bold;
+}
+
+.down {
+  color: red;
+  font-weight: bold;
+}
+
+.timeline {
+  margin-top: 40px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 20px;
+  padding: 16px 0;
+  border-left: 2px solid #ddd;
+  position: relative;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 22px;
+  width: 12px;
+  height: 12px;
+  background: #2563eb;
+  border-radius: 50%;
+}
+
+.time {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.content {
+  background: #f9fafb;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.score {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.delta {
+  margin-bottom: 6px;
+}
+
+.up {
+  color: green;
+  font-weight: bold;
+}
+
+.down {
+  color: red;
+  font-weight: bold;
+}
+
+.mini-feedback {
+  font-size: 0.9rem;
+  color: #333;
+}
+

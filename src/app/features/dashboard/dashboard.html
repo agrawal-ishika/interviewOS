@@ -1,0 +1,158 @@
+<div class="dashboard">
+
+  <!-- Header -->
+  <h2>Performance Dashboard</h2>
+
+  <!-- ===================== -->
+  <!-- SUMMARY CARDS -->
+  <!-- ===================== -->
+  <div class="summary">
+
+    <div class="card">
+      <h3>Overall Score</h3>
+      <p class="big">{{ dashboard.stats().overallScore }}%</p>
+    </div>
+
+    <div class="card">
+      <h3>Sessions</h3>
+      <p class="big">{{ dashboard.stats().sessionsCompleted }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Last Updated</h3>
+      <p>{{ dashboard.stats().lastUpdated | date:'short' }}</p>
+    </div>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- TREND ANALYSIS -->
+  <!-- ===================== -->
+  <div class="trends" *ngIf="trends">
+
+    <h3>Progress Since Last Session</h3>
+
+    <div class="trend-item">
+      <strong>Overall</strong>
+      <span
+        [class.up]="trends.overallDelta > 0"
+        [class.down]="trends.overallDelta < 0">
+        {{ trends.overallDelta > 0 ? '+' : '' }}{{ trends.overallDelta }}%
+      </span>
+    </div>
+
+    <div
+      class="trend-item"
+      *ngFor="let t of trends.skillDelta | keyvalue">
+      <strong>{{ t.key | titlecase }}</strong>
+      <span
+        [class.up]="t.value > 0"
+        [class.down]="t.value < 0">
+        {{ t.value > 0 ? '+' : '' }}{{ t.value }}%
+      </span>
+    </div>
+
+    <p class="insight">
+      {{ dashboard.getTrendInsight() }}
+    </p>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- AI FEEDBACK SUMMARY -->
+  <!-- ===================== -->
+  <div
+    class="feedback"
+    *ngIf="dashboard.stats().feedback">
+
+    <h3>AI Feedback Summary</h3>
+
+    <div class="feedback-section">
+      <h4>Strengths</h4>
+      <ul>
+        <li *ngFor="let s of dashboard.stats().feedback?.strengths">
+          ✅ {{ s }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="feedback-section">
+      <h4>Weaknesses</h4>
+      <ul>
+        <li *ngFor="let w of dashboard.stats().feedback?.weaknesses">
+          ⚠️ {{ w }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="feedback-section">
+      <h4>Recommendations</h4>
+      <ul>
+        <li *ngFor="let r of dashboard.stats().feedback?.recommendations">
+          🎯 {{ r }}
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ===================== -->
+  <!-- SESSION HISTORY -->
+  <!-- ===================== -->
+  <!-- <div
+    class="timeline"
+    *ngIf="history.length">
+
+    <h3>Session History</h3>
+
+    <div
+      class="timeline-item"
+      *ngFor="let session of history; let i = index">
+
+      <div class="time">
+        {{ session.date | date:'medium' }}
+      </div>
+
+      <div class="content">
+        <div class="score">
+          Score: <strong>{{ session.overallScore }}%</strong>
+        </div>
+
+        <div
+          class="delta"
+          *ngIf="i < history.length - 1">
+          <span
+            [class.up]="session.overallScore > history[i + 1].overallScore"
+            [class.down]="session.overallScore < history[i + 1].overallScore">
+            {{
+              session.overallScore > history[i + 1].overallScore
+                ? '▲ Improved'
+                : session.overallScore < history[i + 1].overallScore
+                  ? '▼ Declined'
+                  : '▬ Same'
+            }}
+          </span>
+        </div>
+
+        <div
+          class="mini-feedback"
+          *ngIf="session.feedbackSummary">
+
+          <p>
+            <strong>Strengths:</strong>
+            {{ session.feedbackSummary.strengths.join(', ') }}
+          </p>
+
+          <p>
+            <strong>Focus:</strong>
+            {{ session.feedbackSummary.weaknesses.join(', ') }}
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+
+  </div> -->
+
+</div>

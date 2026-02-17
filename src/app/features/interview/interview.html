@@ -1,0 +1,50 @@
+<div class="interview-container">
+
+  <h2>Live Interview Simulation</h2>
+
+  <div class="input-section">
+    <input
+      type="text"
+      [(ngModel)]="questionInput"
+      placeholder="Enter interviewer question..."
+    />
+    <button (click)="submitQuestion()">Generate AI Help</button>
+  </div>
+
+  <div class="panels">
+
+    <div class="transcript">
+      <h3>Transcript</h3>
+      <div *ngFor="let item of interviewService.transcript()">
+        <div>
+        <strong *ngIf="item.type">{{ item.speaker }} ({{ item.type }}):</strong>
+        {{ item.text }}
+        <small *ngIf="item.timestamp">{{ item.timestamp | date:'shortTime' }}</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-panel">
+      <h3>AI Suggested Answer</h3>
+      <p>{{ interviewService.aiResponse() }}</p>
+    </div>
+
+  </div>
+
+  <div class="score">
+    <h3>Score: {{ interviewService.score() }}%</h3>
+  </div>
+
+
+<button class="danger" (click)="onEndInterviewClick()">
+  End Interview
+</button>
+<app-confirm-dialog
+  *ngIf="showConfirm"
+  title="End Interview?"
+  message="This will finalize your interview and you won’t be able to change your answers."
+  (confirm)="confirmEndInterview()"
+  (cancel)="cancelEndInterview()">
+</app-confirm-dialog>
+
+</div>

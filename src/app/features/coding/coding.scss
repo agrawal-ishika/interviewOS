@@ -1,0 +1,21 @@
+.coding-container {
+  max-width: 900px;
+  margin: auto;
+}
+
+.problem, .editor, .output {
+  background: #f5f7fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+textarea {
+  width: 100%;
+  font-family: monospace;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}

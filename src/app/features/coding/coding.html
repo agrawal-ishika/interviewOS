@@ -1,0 +1,20 @@
+<h2>Coding Interview</h2>
+
+<app-monaco-editor></app-monaco-editor>
+
+<div class="speech-controls">
+  <button (click)="speech.start()" [disabled]="speech.isListening()">
+    🎙 Start Explaining
+  </button>
+
+  <button (click)="speech.stop()" [disabled]="!speech.isListening()">
+    ⏹ Stop
+  </button>
+</div>
+
+<div class="speech-output" *ngIf="speech.transcript()">
+  <h3>Your Explanation</h3>
+  <p>{{ speech.transcript() }}</p>
+
+  <p><strong>Confidence:</strong> {{ speech.confidence() }}%</p>
+</div>

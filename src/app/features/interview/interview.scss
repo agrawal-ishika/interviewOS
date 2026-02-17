@@ -1,0 +1,26 @@
+.interview-container {
+  padding: 20px;
+}
+
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.panels {
+  display: flex;
+  gap: 20px;
+}
+
+.transcript, .ai-panel {
+  flex: 1;
+  background: #f4f4f4;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.score {
+  margin-top: 20px;
+  font-weight: bold;
+} 
