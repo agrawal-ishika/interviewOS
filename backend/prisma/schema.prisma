@@ -1,0 +1,72 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String?  @unique
+  name      String?
+  createdAt DateTime @default(now())
+
+  interviews InterviewSession[]
+
+  @@map("users")
+}
+
+
+alter accordingly
+
+model CodingSession {
+  id              String   @id @default(uuid())
+  language        String?
+  languageVersion String?
+  code            String?
+  executionResult String?
+  score           Int?
+  createdAt       DateTime @default(now())
+
+  interviewId String
+  interview   InterviewSession @relation(fields: [interviewId], references: [id])
+
+  @@map("coding_sessions")
+}
+
+model SkillScore {
+  id    String @id @default(uuid())
+  skill String
+  score Int
+
+  interviewId String
+  interview   InterviewSession @relation(fields: [interviewId], references: [id])
+
+  @@map("skill_scores")
+}
+
+model AIFeedback {
+  id          String   @id @default(uuid())
+  strengths   String[]
+  weaknesses  String[]
+  suggestions String[]
+  createdAt   DateTime @default(now())
+
+  interviewId String           @unique
+  interview   InterviewSession @relation(fields: [interviewId], references: [id])
+
+  @@map("ai_feedback")
+}
+
+model SessionEvent {
+  id        String   @id @default(uuid())
+  eventType String
+  payload   Json?
+  createdAt DateTime @default(now())
+
+  interviewId String
+  interview   InterviewSession @relation(fields: [interviewId], references: [id])
+
+  @@map("session_events")
+}
