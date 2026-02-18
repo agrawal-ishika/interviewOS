@@ -17,4 +17,8 @@ export class DashboardComponent {
   get trends() {
     return this.dashboard.getTrends();
   }
+  get latestSession() {
+  return this.dashboard.sessions[0] ?? null;
+}
+
 }

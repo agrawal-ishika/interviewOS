@@ -19,3 +19,49 @@ textarea {
   display: flex;
   gap: 10px;
 }
+
+.coding-toolbar {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+
+  select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: white;
+    font-size: 14px;
+  }
+}
+
+.run-btn {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.run-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.run-output {
+  margin-top: 12px;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.evaluation {
+  margin-top: 16px;
+  padding: 12px;
+  background: #0f172a;
+  border-radius: 6px;
+  color: #e5e7eb;
+}

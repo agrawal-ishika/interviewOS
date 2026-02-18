@@ -38,6 +38,82 @@
     "improved": "Great progress! You are improving consistently.",
     "declined": "Performance dipped slightly. Focus on weaker areas.",
     "stable": "Performance is stable. Aim for improvement next session."
-  }
+  },
 
+  "coding": {
+  "languages": [
+    {
+      "id": "javascript",
+      "label": "JavaScript",
+      "versions": ["ES6", "ES2020", "Node 18"]
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript",
+      "versions": ["4.9", "5.0", "5.3"]
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "versions": ["3.8", "3.9", "3.10", "3.11"]
+    },
+    {
+      "id": "java",
+      "label": "Java",
+      "versions": ["8", "11", "17"]
+    },
+    {
+      "id": "cpp",
+      "label": "C++",
+      "versions": ["C++14", "C++17", "C++20"]
+    }
+  ],
+  "templates": {
+  "javascript": {
+    "default": "function solution(input) {\n  // write your code here\n}\n"
+  },
+  "typescript": {
+    "default": "function solution(input: any): any {\n  // write your code here\n}\n"
+  },
+  "python": {
+    "default": "def solve(input):\n    # write your code here\n    pass\n"
+  },
+  "java": {
+    "default": "class Solution {\n    public static void main(String[] args) {\n        // write your code here\n    }\n}\n"
+  },
+  "cpp": {
+    "default": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    // write your code here\n    return 0;\n}\n"
+  }
+  },
+  "run": {
+    "delayMs": 1200,
+    "successOutput": "All test cases passed ✔",
+    "errorOutput": "Runtime Error: Missing edge case handling",
+    "emptyCodeOutput": "Please write some code before running."
+  },
+"evaluation": {
+  "minLength": 40,
+  "signals": {
+    "functions": "Good use of functions",
+    "loops": "Correct use of loops",
+    "conditions": "Conditional logic is present",
+    "comments": "Code is well commented"
+  },
+  "feedback": {
+    "strong": [
+      "Solution is clean and readable",
+      "Good problem understanding"
+    ],
+    "average": [
+      "Approach works but can be optimized",
+      "Edge cases could be handled better"
+    ],
+    "weak": [
+      "Solution is incomplete",
+      "Logic needs improvement"
+    ]
+  }
+}
+
+}
 }

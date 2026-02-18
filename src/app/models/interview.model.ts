@@ -11,14 +11,18 @@ export interface TranscriptEntry {
 
 export interface InterviewSession {
   id: string;
-  timestamp: number;
+  timestamp?: Date;
 
   overallScore: number;
-  skills: SkillMetrics;
+  // skills: SkillMetrics;
 
-  feedbackSummary: {
-    strengths: string[];
-    weaknesses: string[];
-    recommendations: string[];
-  }
+  // feedbackSummary: {
+  //   strengths: string[];
+  //   weaknesses: string[];
+  //   recommendations: string[];
+  // }
+  coding: {
+    score: number;
+    feedback: string[];
+  };
 }

@@ -96,63 +96,21 @@
 
   </div>
 
-  <!-- ===================== -->
-  <!-- SESSION HISTORY -->
-  <!-- ===================== -->
-  <!-- <div
-    class="timeline"
-    *ngIf="history.length">
 
-    <h3>Session History</h3>
+  <div *ngIf="latestSession" class="latest-session">
+  <h3>Latest Interview</h3>
 
-    <div
-      class="timeline-item"
-      *ngFor="let session of history; let i = index">
+  <p><strong>Overall Score:</strong>
+    {{ latestSession.overallScore }}%</p>
 
-      <div class="time">
-        {{ session.date | date:'medium' }}
-      </div>
+  <p><strong>Coding Score:</strong>
+    {{ latestSession.coding.score }}%</p>
 
-      <div class="content">
-        <div class="score">
-          Score: <strong>{{ session.overallScore }}%</strong>
-        </div>
-
-        <div
-          class="delta"
-          *ngIf="i < history.length - 1">
-          <span
-            [class.up]="session.overallScore > history[i + 1].overallScore"
-            [class.down]="session.overallScore < history[i + 1].overallScore">
-            {{
-              session.overallScore > history[i + 1].overallScore
-                ? '▲ Improved'
-                : session.overallScore < history[i + 1].overallScore
-                  ? '▼ Declined'
-                  : '▬ Same'
-            }}
-          </span>
-        </div>
-
-        <div
-          class="mini-feedback"
-          *ngIf="session.feedbackSummary">
-
-          <p>
-            <strong>Strengths:</strong>
-            {{ session.feedbackSummary.strengths.join(', ') }}
-          </p>
-
-          <p>
-            <strong>Focus:</strong>
-            {{ session.feedbackSummary.weaknesses.join(', ') }}
-          </p>
-
-        </div>
-      </div>
-
-    </div>
-
-  </div> -->
+  <ul>
+    <li *ngFor="let f of latestSession.coding.feedback">
+      {{ f }}
+    </li>
+  </ul>
+</div>
 
 </div>

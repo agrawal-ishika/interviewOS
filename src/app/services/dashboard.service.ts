@@ -2,6 +2,7 @@ import { Injectable, signal } from '@angular/core';
 import { DashboardStats } from '../models/dashboard.model';
 import { AIFeedbackSummary } from '../models/ai-feedback.model';
 import { AppConfigService } from '../core/config/app-config.service';
+import { SessionStoreService } from '../core/storage/session-store.service';
 
 
 @Injectable({
@@ -11,7 +12,10 @@ export class DashboardService {
 
     constructor(
       private configService: AppConfigService,
-    ) {}
+      private store: SessionStoreService
+    ) {
+      this.store.load();
+    }
 
   stats = signal<DashboardStats>({
     overallScore: 78,
@@ -96,6 +100,8 @@ getTrendInsight() {
   return cfg.stable;
 }
 
-
+get sessions() {
+  return this.store.getAll();
+}
 
 }

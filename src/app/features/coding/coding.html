@@ -1,6 +1,53 @@
 <h2>Coding Interview</h2>
 
-<app-monaco-editor></app-monaco-editor>
+<div class="coding-toolbar">
+
+  <!-- Language -->
+  <select
+    [value]="selectedLanguage.id"
+    (change)="onLanguageChange($any($event.target).value)"
+  >
+    <option
+      *ngFor="let lang of languages"
+      [value]="lang.id"
+    >
+      {{ lang.label }}
+    </option>
+  </select>
+
+  <!-- Version -->
+  <select [(ngModel)]="selectedVersion">
+    <option
+      *ngFor="let v of selectedLanguage.versions"
+      [value]="v"
+    >
+      {{ v }}
+    </option>
+  </select>
+
+</div>
+
+<!-- Monaco Editor -->
+<app-monaco-editor [(code)]="code"></app-monaco-editor>
+
+<button
+  class="run-btn"
+  (click)="runCode()"
+  [disabled]="isRunning"
+>
+  {{ isRunning ? 'Running...' : 'Run Code' }}
+</button>
+
+<div class="run-output" *ngIf="runOutput">
+  <pre>{{ runOutput }}</pre>
+</div>
+
+<div *ngIf="runOutput && evaluationResult.length > 0" class="evaluation">
+  <h4>Interviewer Feedback</h4>
+  <ul>
+    <li *ngFor="let item of evaluationResult">{{ item }}</li>
+  </ul>
+</div>
 
 <div class="speech-controls">
   <button (click)="speech.start()" [disabled]="speech.isListening()">

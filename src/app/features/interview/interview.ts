@@ -47,6 +47,7 @@ export class InterviewComponent {
   confirmEndInterview() {
     this.showConfirm = false;
     this.interviewService.endInterview();
+
     this.router.navigate(['/']);
   }
 
