@@ -2,49 +2,115 @@
 
   <h2>Live Interview Simulation</h2>
 
+  <!-- Question Input -->
   <div class="input-section">
     <input
       type="text"
       [(ngModel)]="questionInput"
       placeholder="Enter interviewer question..."
+      [disabled]="submitting"
     />
-    <button (click)="submitQuestion()">Generate AI Help</button>
+    <button (click)="submitQuestion()" [disabled]="!questionInput">
+      Ask AI
+    </button>
   </div>
 
   <div class="panels">
 
+    <!-- Transcript -->
     <div class="transcript">
       <h3>Transcript</h3>
-      <div *ngFor="let item of interviewService.transcript()">
-        <div>
-        <strong *ngIf="item.type">{{ item.speaker }} ({{ item.type }}):</strong>
+
+      <div *ngIf="transcript.length === 0" class="muted">
+        No conversation yet.
+      </div>
+
+      <div *ngFor="let item of transcript" class="line">
+        <strong>{{ item.speaker }}:</strong>
         {{ item.text }}
-        <small *ngIf="item.timestamp">{{ item.timestamp | date:'shortTime' }}</small>
-        </div>
+        <small>{{ item.timestamp | date:'shortTime' }}</small>
       </div>
     </div>
 
+    <!-- AI Panel -->
     <div class="ai-panel">
       <h3>AI Suggested Answer</h3>
-      <p>{{ interviewService.aiResponse() }}</p>
+
+      <p *ngIf="!aiResponse" class="muted">
+        Ask a question to see AI guidance.
+      </p>
+
+      <p *ngIf="aiResponse">
+        {{ aiResponse }}
+      </p>
     </div>
 
   </div>
 
+  <!-- Score -->
   <div class="score">
-    <h3>Score: {{ interviewService.score() }}%</h3>
+    <h3>Score: {{ score }}%</h3>
   </div>
 
+  <!-- End Interview -->
+  <button
+    class="danger"
+    (click)="openConfirm()"
+    [disabled]="submitting">
+    End Interview
+  </button>
 
-<button class="danger" (click)="onEndInterviewClick()">
-  End Interview
-</button>
-<app-confirm-dialog
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <!-- Confirmation Dialog -->
+  <!-- <div class="confirm-overlay" *ngIf="showConfirm">
+    <div class="confirm-dialog">
+      <h3>End Interview?</h3>
+      <p>This will finalize your interview and save the results.</p>
+
+      <div class="confirm-actions">
+        <button class="cancel" (click)="cancelEnd()">Cancel</button>
+        <button class="confirm" (click)="confirmEnd()">
+          {{ submitting ? 'Saving…' : 'Confirm' }}
+        </button>
+      </div>
+    </div>
+  </div> -->
+
+  <!-- Confirmation Dialog -->
+<div
+  class="confirm-overlay"
   *ngIf="showConfirm"
-  title="End Interview?"
-  message="This will finalize your interview and you won’t be able to change your answers."
-  (confirm)="confirmEndInterview()"
-  (cancel)="cancelEndInterview()">
-</app-confirm-dialog>
+  (click)="cancelEnd()"
+>
+  <div
+    class="confirm-dialog"
+    (click)="$event.stopPropagation()"
+  >
+    <h3>End Interview?</h3>
+    <p>
+      This will finalize your interview and save the results.
+    </p>
+
+    <div class="confirm-actions">
+      <button
+        type="button"
+        class="cancel"
+        (click)="cancelEnd()"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="confirm"
+        (click)="confirmEnd()"
+      >
+        Continue
+      </button>
+    </div>
+  </div>
+</div>
+
 
 </div>

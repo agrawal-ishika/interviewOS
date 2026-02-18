@@ -1,3 +1,9 @@
+<div *ngIf="emptyState" class="empty-state">
+  <h2>No interviews yet</h2>
+  <p>Start your first interview to see analytics here.</p>
+  <button routerLink="/interview">Start Interview</button>
+</div>
+<div *ngIf="!emptyState" class="dashboard-container">
 <div class="dashboard">
 
   <!-- Header -->
@@ -100,17 +106,18 @@
   <div *ngIf="latestSession" class="latest-session">
   <h3>Latest Interview</h3>
 
-  <p><strong>Overall Score:</strong>
+  <!-- <p><strong>Overall Score:</strong>
     {{ latestSession.overallScore }}%</p>
 
   <p><strong>Coding Score:</strong>
-    {{ latestSession.coding.score }}%</p>
+    {{ latestSession.coding.score }}%</p> -->
 
   <ul>
-    <li *ngFor="let f of latestSession.coding.feedback">
+    <!-- <li *ngFor="let f of latestSession.coding.feedback">
       {{ f }}
-    </li>
+    </li> -->
   </ul>
 </div>
 
+</div>
 </div>

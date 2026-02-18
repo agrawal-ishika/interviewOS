@@ -14,7 +14,7 @@ export interface DashboardStats {
   sessionsCompleted: number;
   lastUpdated: Date;
   feedback?: AIFeedbackSummary;
-  history: SessionSnapshot[];
+  history: any[];
 }
 
 export interface SessionSnapshot {

@@ -1,109 +1,89 @@
-
 import { Injectable, signal } from '@angular/core';
-import { InterviewSession, TranscriptEntry } from '../models/interview.model';
-import { DashboardService } from './dashboard.service';
-import { AIFeedbackService } from './ai-feedback.service';
-import { AppConfigService } from '../core/config/app-config.service';
-import { SessionStoreService } from '../core/storage/session-store.service';
+import { InterviewSession } from '../models/interview.model';
+
+interface TranscriptItem {
+  speaker: 'Interviewer' | 'You' | 'AI';
+  text: string;
+  timestamp: Date;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class InterviewService {
 
-  // Angular 21 Signals
-  transcript = signal<TranscriptEntry[]>([]);
-  aiResponse = signal<string>('');
-  score = signal<number>(0);
-  confidenceScore = signal<number>(0);
-  private sessions: InterviewSession[] = [];
-  private codingScore = 0;
-  private codingFeedback: string[] = [];
+  private _transcript = signal<TranscriptItem[]>([]);
+  private _aiResponse = signal<string>('');
+  private _score = signal<number>(70);
+  private startedAt: Date | null = null;
+  private codingScore = 72;
 
-  constructor(
-    private dashboard: DashboardService,
-    private aiFeedback: AIFeedbackService,
-    private configService: AppConfigService,
-    private store: SessionStoreService
-  ) {}
+  transcript = this._transcript.asReadonly();
+  aiResponse = this._aiResponse.asReadonly();
+  scoresSignal = this._score.asReadonly();
 
-  calculateFinalScore() {
-    const newScore = this.score();
+  constructor() {}
 
-    this.dashboard.updateFromInterview({
-      overallScore: newScore,
-      sessionsCompleted: this.dashboard.stats().sessionsCompleted + 1
-    });
+  start() {
+    this.startedAt = new Date();
   }
 
-  addTranscript(entry: TranscriptEntry) {
-  const type = this.detectQuestionType(entry.text);
-  this.transcript.update(t => [
-    ...t,
-    { ...entry, timestamp: new Date(), type }
-  ]);
+  getScore(): number {
+    return this._score();
   }
 
-  generateMockAIResponse(question: string) {
-    const mockAnswer = `Suggested answer for: "${question}"`;
-    this.aiResponse.set(mockAnswer);
+  /** Example improvement hook */
+  improveScore() {
+    this._score.update(s => Math.min(100, s + 2));
+    this.codingScore = this._score();
   }
 
-  calculateScore(textLength: number) {
-  const cfg = this.configService.config().scoring;
-  const score = Math.min(textLength / cfg.answerLengthWeight, cfg.maxScore);
-  this.score.set(Math.round(score));
-}
+  askQuestion(question: string) {
+    this._transcript.update(t => [
+      ...t,
+      { speaker: 'Interviewer', text: question, timestamp: new Date() }
+    ]);
 
-  resetSession() {
-    this.transcript.set([]);
-    this.aiResponse.set('');
-    this.score.set(0);
-  }
+    // Mock AI response (replace later)
+    const response = 'Consider explaining your approach step-by-step and mention edge cases.';
 
-  detectQuestionType(question: string) {
-  const lower = question.toLowerCase();
-  if (lower.includes('algorithm') || lower.includes('optimize') || lower.includes('complexity')) {
-    return 'technical';
-  }
-  if (lower.includes('team') || lower.includes('conflict') || lower.includes('challenge')) {
-    return 'behavioral';
-  }
-  return 'hr';
-  }
-  
-  calculateConfidence() {
-  const transcriptLength = this.transcript().length;
-  const confidence = Math.min(transcriptLength * 8, 100);
-  this.confidenceScore.set(confidence);
+    this._aiResponse.set(response);
+
+    this._transcript.update(t => [
+      ...t,
+      { speaker: 'AI', text: response, timestamp: new Date() }
+    ]);
+
+    // Mock score improvement
+    this._score.update(s => Math.min(100, s + 2));
   }
 
-  endInterview() {
-  const session: InterviewSession = {
+  buildSession(): InterviewSession {
+  if (!this.startedAt) {
+    throw new Error('Interview not started');
+  }
+
+  return {
     id: crypto.randomUUID(),
-    timestamp: new Date(),
-    coding: {
-      score: this.codingScore,
-      feedback: this.codingFeedback
-    },
-    overallScore: this.codingScore
+
+    // ✅ REQUIRED BY BACKEND
+    userId: 'demo-user',              // replace later with auth user
+    interviewType: 'coding',           // or 'behavioral'
+
+    startedAt: this.startedAt,
+    endedAt: new Date(),
+
+    overallScore: this.getScore(),
+
+    skills: {
+      technical: this.codingScore,
+      communication: 70,
+      problemSolving: 75,
+      confidence: 72,
+      codeQuality: this.codingScore
+    }
   };
-
-  this.store.add(session);
 }
 
-
-getLatestSession(): InterviewSession | null {
-  return this.sessions[0] ?? null;
-}
-
-getAllSessions(): InterviewSession[] {
-  return this.sessions;
-}
-
-setCodingResult(score: number, feedback: string[]) {
-  this.codingScore = score;
-  this.codingFeedback = feedback;
-}
 
 }

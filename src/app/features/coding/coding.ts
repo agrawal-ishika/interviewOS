@@ -164,7 +164,7 @@ calculateCodingScore(): number {
 endInterview() {
   const codingScore = this.calculateCodingScore();
 
-  const session = this.interviewService.endInterview();
+  // const session = this.interviewService.endInterview();
 
   this.router.navigate(['/dashboard']);
 }

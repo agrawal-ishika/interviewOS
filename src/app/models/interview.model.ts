@@ -1,5 +1,3 @@
-import { SkillMetrics } from "./dashboard.model";
-
 export type QuestionType = 'technical' | 'behavioral' | 'hr';
 
 export interface TranscriptEntry {
@@ -9,20 +7,27 @@ export interface TranscriptEntry {
   type?: QuestionType;
 }
 
+export interface SkillMetrics {
+  technical: number;
+  communication: number;
+  problemSolving: number;
+  confidence: number;
+  codeQuality: number;
+}
+
 export interface InterviewSession {
   id: string;
-  timestamp?: Date;
-
+  userId: string;
+  interviewType: 'coding' | 'behavioral';
+  startedAt: Date;
+  endedAt: Date;
   overallScore: number;
-  // skills: SkillMetrics;
-
-  // feedbackSummary: {
-  //   strengths: string[];
-  //   weaknesses: string[];
-  //   recommendations: string[];
-  // }
-  coding: {
-    score: number;
-    feedback: string[];
+  skills: {
+    technical: number;
+    communication: number;
+    problemSolving: number;
+    confidence: number;
+    codeQuality: number;
   };
 }
+
